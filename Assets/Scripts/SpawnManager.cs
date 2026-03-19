@@ -3,7 +3,10 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public Transform spawnPoint;
-    public GameObject obstaclePrefab;
+    
+    public GameObject[] obstaclePrefab;
+    private int randomObstacleIndex;
+    
     public float spawnRate = 2f;
 
     void Start()
@@ -20,11 +23,13 @@ public class SpawnManager : MonoBehaviour
         {
             return;
         }
+        
+        randomObstacleIndex = Random.Range(0, obstaclePrefab.Length);
 
         Instantiate(
-            obstaclePrefab,
+            obstaclePrefab[randomObstacleIndex],
             spawnPoint.position,
-            obstaclePrefab.transform.rotation
+            obstaclePrefab[randomObstacleIndex].transform.rotation
         );
     }
 }

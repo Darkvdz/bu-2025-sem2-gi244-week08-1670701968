@@ -22,9 +22,19 @@ public class CharacterController : MonoBehaviour
     private Vector2 moveInput;
     private bool isCrouching;
     private bool isUsingHandgun;
+    
+    //****collider****
+    BoxCollider playerCollider;
+    Vector3 playerNormalSize;
+    Vector3 playerNormalCenter;
 
     void Awake()
     {
+        //****collider****
+        playerCollider = GetComponent<BoxCollider>();
+        playerNormalSize = playerCollider.size;
+        playerNormalCenter = playerCollider.center;
+
         moveAction = InputSystem.actions.FindAction("Move");
         crouchAction = InputSystem.actions.FindAction("Crouch");
         useWeaponAction = InputSystem.actions.FindAction("UseWeapon");
@@ -48,6 +58,18 @@ public class CharacterController : MonoBehaviour
         else
         {
             isCrouching = false;
+        }
+        
+        //****collider****
+        if (isCrouching) 
+        {
+            playerCollider.size = new Vector3(playerNormalSize.x, playerNormalSize.y / 2f, playerNormalSize.z);
+            playerCollider.center = new Vector3(playerNormalCenter.x, playerNormalCenter.y / 2f, playerNormalCenter.z);
+        }
+        else 
+        {
+            playerCollider.size = playerNormalSize;
+            playerCollider.center = playerNormalCenter;
         }
 
         // Move the character horizontally based on input.x
